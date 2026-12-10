@@ -1,0 +1,23 @@
+{
+  "name": "aevum-payflow",
+  "version": "1.0.0",
+  "description": "AevumPayFlow — Non-custodial tUSD8 Instant Invoice & Milestone Escrow Settlement Protocol for Aevum Builder Challenge #1",
+  "type": "module",
+  "scripts": {
+    "compile": "node scripts/compile.mjs",
+    "test": "node --test tests/aevum_payflow.test.mjs",
+    "deploy": "node scripts/deploy_and_demo.mjs",
+    "demo:local": "node scripts/deploy_and_demo.mjs --local"
+  },
+  "dependencies": {
+    "ethers": "^6.13.4"
+  },
+  "devDependencies": {
+    "@ethereumjs/common": "^10.0.0",
+    "@ethereumjs/evm": "^10.0.0",
+    "@ethereumjs/statemanager": "^10.0.0",
+    "@ethereumjs/util": "^10.0.0",
+    "solc": "0.8.28"
+  },
+  "license": "MIT"
+}
