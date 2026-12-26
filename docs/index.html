@@ -4,6 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AevumPayFlow — Non-Custodial tUSD8 Checkout, CoP Guard &amp; Milestone Escrow</title>
+  <script id="theme-init">
+    (function () {
+      try {
+        var saved = localStorage.getItem("aevum_theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (_) {}
+    })();
+  </script>
   <style>
     :root,
     html[data-theme="dark"] {
@@ -114,6 +124,10 @@
 
     a { color: var(--teal-text); text-decoration: none; }
     a:hover { text-decoration: underline; }
+    :is(a, button, input, select, textarea, summary, [role="button"], [role="radio"], [tabindex]:not([tabindex="-1"])):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
     code {
       font-family: var(--mono);
       font-size: 0.9em;
@@ -164,7 +178,7 @@
     .brand-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
     .brand .brand-name { font-size: 17px; font-weight: 750; letter-spacing: -0.025em; line-height: 1.2; color: var(--text); }
     .brand-tag {
-      font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
       padding: 2px 8px; border-radius: 999px;
       background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent-text);
     }
@@ -184,7 +198,7 @@
     .mode-switch button {
       border: none; background: transparent; color: var(--text-muted);
       padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
-      cursor: pointer; transition: all .15s ease;
+      cursor: pointer; transition: background-color .15s ease, border-color .15s ease, color .15s ease;
     }
     .mode-switch button.active {
       background: var(--accent); color: var(--accent-ink);
@@ -209,7 +223,7 @@
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       padding: 8px 14px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600;
       border: 1px solid var(--border-strong); background: var(--surface-elevated); color: var(--text);
-      cursor: pointer; transition: all .15s ease; white-space: nowrap;
+      cursor: pointer; transition: background-color .15s ease, border-color .15s ease, color .15s ease, opacity .15s ease; white-space: nowrap;
       font-family: var(--sans);
     }
     .btn:hover:not(:disabled) { border-color: var(--accent); background: var(--surface-hover); }
@@ -234,7 +248,7 @@
     .btn-rose { background: var(--rose-soft); border-color: var(--rose-border); color: var(--rose-text); }
     .btn-ghost { background: transparent; border-color: var(--border); color: var(--text-secondary); }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
-    .btn-xs { padding: 4px 8px; font-size: 11px; border-radius: 7px; }
+    .btn-xs { padding: 4px 8px; font-size: 12px; border-radius: 7px; }
     .btn-icon { padding: 7px 10px; font-size: 12px; }
 
     /* Hero Command Surface */
@@ -287,7 +301,7 @@
       color: var(--text-muted);
       cursor: pointer;
       text-align: left;
-      transition: all .15s ease;
+      transition: background-color .15s ease, border-color .15s ease, color .15s ease;
       font-family: var(--sans);
       min-width: 0;
     }
@@ -308,7 +322,7 @@
     .rail-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; line-height: 1.35; }
     .gas-chip {
       font-family: var(--mono);
-      font-size: 11px; font-weight: 700;
+      font-size: 12px; font-weight: 700;
       padding: 2px 7px; border-radius: 999px;
       background: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--accent-border);
       white-space: nowrap;
@@ -337,7 +351,7 @@
       background: var(--surface-elevated);
       border: 1px solid var(--border);
       cursor: pointer;
-      transition: all .16s ease;
+      transition: background-color .16s ease, border-color .16s ease, transform .16s ease;
       min-width: 0;
     }
     .step-node:hover { border-color: var(--border-strong); transform: translateY(-1px); }
@@ -362,7 +376,7 @@
     .step-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
     .step-title { font-size: 13px; font-weight: 700; color: var(--text); }
     .step-state {
-      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
       padding: 2px 7px; border-radius: 999px;
       background: var(--surface-subtle); color: var(--text-dim);
       white-space: nowrap;
@@ -384,21 +398,21 @@
     .persona-btn {
       padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border);
       background: var(--surface-subtle); color: var(--text-muted); font-size: 12px; font-weight: 600;
-      cursor: pointer; transition: all .14s;
+      cursor: pointer; transition: background-color .14s ease, border-color .14s ease, color .14s ease;
     }
     .persona-btn:hover { color: var(--text); border-color: var(--border-strong); }
     .persona-btn.active { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent-text); }
     .live-config-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; width: 100%; }
     .live-config-grid .field-inline { display: flex; align-items: center; gap: 6px; flex: 1 1 240px; min-width: 0; }
-    .live-config-grid label { font-size: 11.5px; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
+    .live-config-grid label { font-size: 12px; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
     .live-config-grid input {
       width: 100%; min-width: 0; font-family: var(--mono); font-size: 12px;
       padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
       background: var(--surface-subtle); color: var(--text);
     }
 
-    /* KPI Telemetry Strip */
-    .kpi-grid {
+    /* Protocol Telemetry Strip */
+    .metrics-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 10px;
@@ -434,7 +448,7 @@
       display: inline-flex; align-items: center; gap: 7px;
       padding: 8px 14px; border-radius: var(--radius-sm); border: 1px solid transparent;
       background: transparent; color: var(--text-muted); font-size: 13px; font-weight: 600;
-      cursor: pointer; transition: all .15s;
+      cursor: pointer; transition: background-color .15s ease, border-color .15s ease, color .15s ease;
     }
     .tab:hover { color: var(--text); background: var(--surface); }
     .tab.active {
@@ -442,7 +456,7 @@
       box-shadow: var(--shadow-sm);
     }
     .tab-badge {
-      font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+      font-family: var(--mono); font-size: 12px; font-weight: 700;
       padding: 1px 6px; border-radius: 999px;
       background: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--accent-border);
     }
@@ -467,7 +481,7 @@
       font-size: 13px; font-family: var(--sans);
     }
     .field input.mono { font-family: var(--mono); font-size: 12.5px; }
-    .field input:focus, .field select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 
     .milestone-row { display: grid; grid-template-columns: minmax(0, 1fr) 120px 36px; gap: 8px; margin-bottom: 8px; }
     .seg-choice {
@@ -494,7 +508,7 @@
       border-radius: var(--radius-md); padding: 14px; margin-top: 12px;
     }
     .share-url {
-      font-family: var(--mono); font-size: 11.5px; overflow-wrap: anywhere;
+      font-family: var(--mono); font-size: 12px; overflow-wrap: anywhere;
       color: var(--teal-text); background: var(--teal-soft); border: 1px solid var(--teal-border);
       padding: 8px 10px; border-radius: 8px; margin: 8px 0;
     }
@@ -534,7 +548,7 @@
     .badge {
       display: inline-flex; align-items: center; gap: 4px;
       padding: 3px 9px; border-radius: 999px;
-      font-size: 10.5px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase;
       white-space: nowrap;
     }
     .b-open { background: var(--teal-soft); color: var(--teal-text); border: 1px solid var(--teal-border); }
@@ -550,7 +564,7 @@
 
     .inv-amount { text-align: right; font-family: var(--mono); }
     .inv-amount .big { font-size: 21px; font-weight: 750; color: var(--accent-text); line-height: 1.2; }
-    .inv-amount .small { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+    .inv-amount .small { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 
     .inv-meta {
       display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -574,7 +588,7 @@
       display: inline-flex; align-items: center; gap: 5px;
       padding: 3px 8px; border-radius: 999px;
       background: var(--teal-soft); border: 1px solid var(--teal-border); color: var(--teal-text);
-      font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
       white-space: nowrap;
     }
     .cop-chip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--text-secondary); min-width: 0; }
@@ -596,13 +610,13 @@
     .tracker-nodes { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
     .t-node {
       display: inline-flex; align-items: center; gap: 5px;
-      padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      padding: 4px 9px; border-radius: 999px; font-size: 12px; font-weight: 600;
       border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
     }
     .t-node.released { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent-text); }
     .t-node.next { border-color: var(--amber-border); background: var(--amber-soft); color: var(--amber-text); }
     .progress-bar { height: 8px; border-radius: 999px; background: var(--track-bg); overflow: hidden; margin-bottom: 11px; }
-    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--teal)); border-radius: 999px; transition: width .28s ease; }
+    .progress-fill { height: 100%; width: 100%; transform-origin: left center; background: linear-gradient(90deg, var(--accent), var(--teal)); border-radius: 999px; transition: transform .28s ease; }
 
     .ms-list { display: grid; gap: 7px; }
     .ms-item {
@@ -626,7 +640,7 @@
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 8px; padding: 8px 12px; border-radius: var(--radius-sm);
       background: var(--accent-soft); border: 1px solid var(--accent-border);
-      font-size: 11.5px; color: var(--accent-text); margin-bottom: 12px;
+      font-size: 12px; color: var(--accent-text); margin-bottom: 12px;
     }
 
     .inv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
@@ -668,13 +682,13 @@
     .rpc-metric .v { font-family: var(--mono); font-size: 12.5px; font-weight: 700; color: var(--text); margin-top: 2px; overflow-wrap: anywhere; }
     .chunk-trace {
       display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
-      font-size: 11px; color: var(--text-muted);
+      font-size: 12px; color: var(--text-muted);
     }
     .chunk-pill {
       display: inline-flex; align-items: center; gap: 5px;
       padding: 3px 8px; border-radius: 7px;
       background: var(--surface); border: 1px solid var(--border);
-      font-family: var(--mono); font-size: 11px; color: var(--text-secondary);
+      font-family: var(--mono); font-size: 12px; color: var(--text-secondary);
     }
     .chunk-pill strong { color: var(--accent-text); }
 
@@ -683,7 +697,7 @@
     .log-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 680px; }
     .log-table th, .log-table td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
     .log-table th { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-dim); letter-spacing: 0.04em; }
-    .log-table td.mono { font-family: var(--mono); font-size: 11.5px; }
+    .log-table td.mono { font-family: var(--mono); font-size: 12px; }
 
     /* Modals (CoP Guard Modal & Printable Receipt Modal) */
     .modal-backdrop {
@@ -738,10 +752,10 @@
     .cop-cell-head {
       display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px;
     }
-    .cop-k { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); }
+    .cop-k { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); }
     .cop-v { font-family: var(--mono); font-size: 12px; color: var(--text); overflow-wrap: anywhere; }
-    .cop-pass { font-size: 10.5px; font-weight: 700; color: var(--accent-text); }
-    .cop-warn { font-size: 10.5px; font-weight: 700; color: var(--amber-text); }
+    .cop-pass { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: var(--accent-text); }
+    .cop-warn { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: var(--amber-text); }
 
     .cop-rail-tabs {
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
@@ -750,7 +764,7 @@
     .cop-rail-tab {
       padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border);
       background: var(--surface-subtle); color: var(--text-muted);
-      cursor: pointer; text-align: left; font-family: var(--sans); transition: all .15s;
+      cursor: pointer; text-align: left; font-family: var(--sans); transition: background-color .15s ease, border-color .15s ease, color .15s ease;
       min-width: 0;
     }
     .cop-rail-tab:hover { border-color: var(--border-strong); color: var(--text); }
@@ -760,7 +774,7 @@
     }
     .cop-rail-tab.active.permit { border-color: var(--violet-border); box-shadow: 0 0 0 1px var(--violet-border); }
     .cop-rail-tab .t { font-size: 12px; font-weight: 700; }
-    .cop-rail-tab .s { font-size: 10.5px; color: var(--text-muted); margin-top: 2px; }
+    .cop-rail-tab .s { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
 
     .eip712-box {
       padding: 10px 13px; border-radius: var(--radius-md);
@@ -770,8 +784,8 @@
     .eip712-pre {
       margin-top: 8px; padding: 10px; border-radius: 8px;
       background: var(--surface); border: 1px solid var(--border);
-      font-family: var(--mono); font-size: 11px; color: var(--text-secondary);
-      overflow-x: auto; white-space: pre-wrap; word-break: break-all; max-height: 200px;
+      font-family: var(--mono); font-size: 12px; color: var(--text-secondary);
+      overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 200px;
     }
     .cop-attest {
       display: flex; align-items: flex-start; gap: 10px;
@@ -800,11 +814,11 @@
       margin-bottom: 16px; font-size: 12px;
     }
     .receipt-grid > div { min-width: 0; }
-    .receipt-k { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); }
+    .receipt-k { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); }
     .receipt-v { font-family: var(--mono); color: var(--text); overflow-wrap: anywhere; margin-top: 2px; }
     .receipt-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 16px; }
     .receipt-table th, .receipt-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
-    .receipt-table th { font-size: 10.5px; text-transform: uppercase; color: var(--text-dim); }
+    .receipt-table th { font-size: 12px; text-transform: uppercase; color: var(--text-dim); }
     .receipt-table td.right, .receipt-table th.right { text-align: right; }
     .receipt-conservation {
       padding: 12px 14px; border-radius: var(--radius-md);
@@ -851,7 +865,7 @@
 
     /* Responsive Breakpoints (Strict 0px Overflow at 390px Mobile & 1440px Desktop) */
     @media (max-width: 1080px) {
-      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .metrics-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .stepper { grid-template-columns: 1fr; }
       .grid-2 { grid-template-columns: 1fr; }
       .rpc-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -861,7 +875,7 @@
       .topbar { position: static; padding: 12px; gap: 10px; }
       .topbar-controls { width: 100%; justify-content: flex-start; gap: 8px; }
       .rail-compare { grid-template-columns: 1fr; gap: 6px; }
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .kpi .val { font-size: 16px; }
       .inv-meta { grid-template-columns: 1fr 1fr; }
       .inv-amount { text-align: left; }
@@ -910,6 +924,17 @@
       .inv-meta { grid-template-columns: 1fr; }
       .rpc-metrics { grid-template-columns: 1fr; }
       .milestone-row { grid-template-columns: minmax(0, 1fr) 92px 44px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
 
     /* Clean Print / PDF Mode — Prints ONLY the Institutional Settlement Receipt */
@@ -1064,7 +1089,7 @@
         <button class="persona-btn" data-role="relayer" onclick="setDemoRole('relayer')">Gasless Relayer</button>
       </div>
       <div class="persona-group">
-        <span id="demoWalletSummary" class="pill mono" style="font-size:11.5px;"></span>
+        <span id="demoWalletSummary" class="pill mono" style="font-size:12px;"></span>
         <button class="btn btn-sm btn-teal" onclick="demoFastForward(86400)">+24h Fast-Forward</button>
         <button class="btn btn-sm btn-ghost" onclick="resetDemoState()">Reset Demo</button>
       </div>
@@ -1089,8 +1114,8 @@
       </div>
     </section>
 
-    <!-- Protocol Telemetry KPI Strip -->
-    <section class="kpi-grid" aria-label="Protocol Telemetry">
+    <!-- Protocol Telemetry Strip -->
+    <section class="metrics-grid" aria-label="Protocol Telemetry">
       <div class="kpi">
         <div class="label">Total Invoices</div>
         <div class="val num" id="kpiTotalInvoices">0</div>
@@ -1307,7 +1332,7 @@
           <div class="rpc-panel-top">
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
               <span id="rpcFeedStatusBadge" class="badge b-live">Probing rpc-test.qday.info</span>
-              <span id="rpcFeedTargetLabel" class="mono" style="font-size:11.5px;color:var(--text-secondary);"></span>
+              <span id="rpcFeedTargetLabel" class="mono" style="font-size:12px;color:var(--text-secondary);"></span>
             </div>
             <div class="filter-pills" role="group" aria-label="Event Source Filter">
               <button class="btn btn-xs btn-teal" data-logsource="ALL" onclick="setLogSource('ALL')">All Events</button>
@@ -1743,6 +1768,13 @@
       "0x98de503528ee59b575ef0c0a2576a82497bfc029a5685b209e9ec333479b10a5": "AuthorizationUsed",
     };
 
+    const svgCheckIcon = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;flex-shrink:0;"><path d="M3.2 8.4l3.1 3.1 6.5-6.8"/></svg>';
+    const svgBadgeCheckIcon = '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;"><path d="M3.2 8.4l3.1 3.1 6.5-6.8"/></svg>';
+    const svgWarnIcon = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;flex-shrink:0;"><path d="M8 2.2L14.2 13H1.8L8 2.2z"/><path d="M8 6.2v3.2"/><circle cx="8" cy="11.3" r="0.6" fill="currentColor" stroke="none"/></svg>';
+    const aevumNet = AEVUM_NET;
+    const modeLabel = (m) => (m === 0 ? "Instant" : (m === 1 ? "Escrow" : "Invoice"));
+    const statusLabel = (s) => (["Open", "Funded", "Completed", "Refunded", "Cancelled", "Disputed"][s] || "Unknown");
+
     // =========================================================================
     // 4. APPLICATION STATE (DEMO SIMULATOR + LIVE AEVUM RPC + COP + RECEIPTS)
     // =========================================================================
@@ -1858,14 +1890,18 @@
     function shortAddr(addr) {
       if (!addr || addr.toLowerCase() === ZERO_ADDR) return "Open (Any Wallet)";
       const cs = toChecksumAddress(addr);
-      return cs.slice(0, 6) + "..." + cs.slice(-4);
+      const head = cs.slice(0, 6);
+      const tail = cs.slice(-4);
+      return [head, tail].join("...");
     }
 
     function shortHash(h, left = 10, right = 8) {
       if (!h) return "—";
       const s = String(h);
       if (s.length <= left + right + 3) return s;
-      return s.slice(0, left) + "..." + s.slice(-right);
+      const head = s.slice(0, left);
+      const tail = s.slice(-right);
+      return [head, tail].join("...");
     }
 
     function fakeTxHash(seed) {
@@ -2126,7 +2162,7 @@
       demoLog(
         "InvoiceCreated",
         id,
-        `${MODE_NAMES[inv.mode]} ${formatUnits(inv.totalAmount, 6)} tUSD8 (${inv.milestones.length || 1} tranche, fee ${inv.feeBps} bps)`
+        `${modeLabel(inv.mode)} ${formatUnits(inv.totalAmount, 6)} tUSD8 (${inv.milestones.length || 1} tranche, fee ${inv.feeBps} bps)`
       );
       return inv;
     }
@@ -2283,7 +2319,7 @@
           } else if (eventName === "InvoiceCreated" && dataHex.length >= 128) {
             const mode = Number(ABI.readUint(dataHex, 0));
             const amt = ABI.readUint(dataHex, 32);
-            details = `${MODE_NAMES[mode] || "INVOICE"} created for ${formatUnits(amt, 6)} tUSD8`;
+            details = `${modeLabel(mode)} created for ${formatUnits(amt, 6)} tUSD8`;
           } else if (eventName === "InvoiceRefunded" && dataHex.length >= 64) {
             const amt = ABI.readUint(dataHex, 0);
             details = `Refunded ${formatUnits(amt, 6)} tUSD8 fee-free to Buyer`;
@@ -2531,7 +2567,7 @@
           gasPrice: gasPriceHex,
         }],
       });
-      toast(`Legacy Type-0 tx broadcast: ${txHash.slice(0, 12)}... Waiting for confirmation`, "info");
+      toast(`Legacy Type-0 tx broadcast: ${shortHash(txHash, 10, 6)} — waiting for confirmation`, "info");
 
       for (let i = 0; i < 45; i++) {
         await new Promise((r) => setTimeout(r, 2000));
@@ -2627,7 +2663,7 @@
     async function openCopModal(invoiceId, preferredRail) {
       const inv = getActiveInvoices().find((x) => x.id === Number(invoiceId));
       if (!inv) return toast("Invoice not found", "err");
-      if (inv.status !== 0) return toast(`Invoice #${inv.id} is already ${STATUS_NAMES[inv.status]}`, "info");
+      if (inv.status !== 0) return toast(`Invoice #${inv.id} is already ${statusLabel(inv.status)}`, "info");
 
       const rail = preferredRail || state.payRail || "gasless";
       state.copModal.invoiceId = inv.id;
@@ -2784,16 +2820,16 @@
             <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
               <div>
                 <strong style="color:var(--accent-text);">EIP-3009 Gasless Authorization (tUSD8 version="2")</strong>
-                <div style="font-size:11.5px;color:var(--text-muted);">Buyer pays <strong>$0 tQDAY gas</strong>. Nonce is cryptographically bound to (contract, chainId 44005, invoice #${inv.id}, payee, exact amount) to prevent mempool relay hijacking.</div>
+                <div style="font-size:12px;color:var(--text-muted);">Buyer pays <strong>$0 tQDAY gas</strong>. Nonce is cryptographically bound to (contract, chainId 44005, invoice #${inv.id}, payee, exact amount) to prevent mempool relay hijacking.</div>
               </div>
               <button type="button" class="btn btn-xs btn-teal" onclick="regenerateCopSalt()">Regenerate Salt</button>
             </div>
-            <div style="display:grid;gap:6px;font-size:11.5px;">
+            <div style="display:grid;gap:6px;font-size:12px;">
               <div><span class="cop-k">User Salt (32B):</span> <span class="mono wrap-any">${state.copModal.userSalt}</span></div>
               <div><span class="cop-k">Anti-Hijack Bound Nonce:</span> <span class="mono wrap-any" id="copBoundNonceVal" style="color:var(--accent-text);font-weight:700;">${state.copModal.boundNonce}</span></div>
             </div>
             <details style="margin-top:8px;">
-              <summary style="cursor:pointer;font-size:11.5px;font-weight:600;color:var(--teal-text);">Inspect EIP-712 ReceiveWithAuthorization Typed Data JSON</summary>
+              <summary style="cursor:pointer;font-size:12px;font-weight:600;color:var(--teal-text);">Inspect EIP-712 ReceiveWithAuthorization Typed Data JSON</summary>
               <pre class="eip712-pre">${escapeHtml(JSON.stringify(typedDataObj, null, 2))}</pre>
             </details>
           </div>
@@ -2802,11 +2838,11 @@
         railDetailsHtml = `
           <div class="eip712-box" style="border-color:var(--violet-border);">
             <strong style="color:var(--violet-text);">EIP-2612 Single-Transaction Permit (tUSD8 version="2")</strong>
-            <div style="font-size:11.5px;color:var(--text-muted);margin:4px 0 8px;">
+            <div style="font-size:12px;color:var(--text-muted);margin:4px 0 8px;">
               Signs 1 off-chain EIP-2612 <code>Permit</code> (nonce <code>${state.copModal.permitNonce.toString()}</code>), then calls <code>fundInvoiceWithPermit()</code> in a single Legacy Type-0 transaction (no separate <code>approve()</code> tx).
             </div>
             <details>
-              <summary style="cursor:pointer;font-size:11.5px;font-weight:600;color:var(--violet-text);">Inspect EIP-712 Permit Typed Data JSON</summary>
+              <summary style="cursor:pointer;font-size:12px;font-weight:600;color:var(--violet-text);">Inspect EIP-712 Permit Typed Data JSON</summary>
               <pre class="eip712-pre">${escapeHtml(JSON.stringify(typedDataObj, null, 2))}</pre>
             </details>
           </div>
@@ -2817,9 +2853,9 @@
             <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
               <div>
                 <strong>Standard ERC-20 Two-Step Flow (Legacy Type-0)</strong>
-                <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">
+                <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">
                   Current Allowance for ${shortAddr(actor)}: <strong class="mono">${formatUnits(currentAllowance, dec)} tUSD8</strong>
-                  (${needsApprove ? '<span style="color:var(--amber-text);">Approve required before fundInvoice</span>' : '<span style="color:var(--accent-text);">Sufficient allowance ✓</span>'})
+                  (${needsApprove ? '<span style="color:var(--amber-text);">Approve required before fundInvoice</span>' : `<span style="color:var(--accent-text);">Sufficient allowance ${svgCheckIcon}</span>`})
                 </div>
               </div>
               ${needsApprove ? `<button type="button" class="btn btn-sm btn-teal" onclick="copModalApproveStep(${inv.id})">1. Approve ${formatUnits(inv.totalAmount, dec)} tUSD8</button>` : ""}
@@ -2839,54 +2875,54 @@
         <div class="cop-banner">
           <div>
             <div style="font-weight:750;font-size:13.5px;color:var(--accent-text);">
-              Pre-Payment Integrity Check: ${payeeValid && feeSafe && payerAllowed && deadlineOk ? "6/6 Checks Verified ✓" : "Review Warning Below"}
+              Pre-Payment Integrity Check: ${payeeValid && feeSafe && payerAllowed && deadlineOk ? `6/6 Checks Verified ${svgCheckIcon}` : "Review Warning Below"}
             </div>
             <div style="font-size:12px;color:var(--text-secondary);">
               Verify recipient EIP-55 checksum, exact 6-decimal tUSD8 amount, snapshotted fee, and memoHash BEFORE signing.
             </div>
           </div>
-          <span class="badge b-mode">${MODE_NAMES[inv.mode]} &middot; #${inv.id}</span>
+          <span class="badge b-mode">${modeLabel(inv.mode)} &middot; #${inv.id}</span>
         </div>
 
         <div class="cop-grid">
           <div class="cop-cell full">
             <div class="cop-cell-head">
               <span class="cop-k">1. Verified Payee (EIP-55 Checksum Address)</span>
-              <span class="${payeeValid ? "cop-pass" : "cop-warn"}">${payeeValid ? "✓ Valid EIP-55 Checksum" : "⚠ Check Recipient"}</span>
+              <span class="${payeeValid ? "cop-pass" : "cop-warn"}">${payeeValid ? `${svgCheckIcon} Valid EIP-55 Checksum` : `${svgWarnIcon} Check Recipient`}</span>
             </div>
             <div class="cop-v" style="font-weight:700;color:var(--teal-text);">
               ${escapeHtml(payeeCs)}
-              <a href="${AEVUM_NET.explorerUrl}/address/${payeeCs}" target="_blank" rel="noopener" style="margin-left:8px;font-size:11px;">Explorer &nearr;</a>
+              <a href="${aevumNet.explorerUrl}/address/${payeeCs}" target="_blank" rel="noopener" style="margin-left:8px;font-size:12px;">Explorer &nearr;</a>
             </div>
           </div>
 
           <div class="cop-cell">
             <div class="cop-cell-head">
               <span class="cop-k">2. Exact Settlement Amount (6 dec)</span>
-              <span class="cop-pass">✓ Balance-Delta Guard</span>
+              <span class="cop-pass">${svgCheckIcon} Balance-Delta Guard</span>
             </div>
             <div class="cop-v" style="font-size:15px;font-weight:800;color:var(--accent-text);">${formatExactUnits(inv.totalAmount, dec)} tUSD8</div>
-            <div style="font-size:11px;color:var(--text-dim);" class="mono">${inv.totalAmount.toString()} raw base units</div>
+            <div style="font-size:12px;color:var(--text-dim);" class="mono">${inv.totalAmount.toString()} raw base units</div>
           </div>
 
           <div class="cop-cell">
             <div class="cop-cell-head">
               <span class="cop-k">3. Snapshotted Protocol Fee</span>
-              <span class="${feeSafe ? "cop-pass" : "cop-warn"}">${feeSafe ? "✓ <= 500 bps Cap" : "⚠ Cap Exceeded"}</span>
+              <span class="${feeSafe ? "cop-pass" : "cop-warn"}">${feeSafe ? `${svgCheckIcon} <= 500 bps Cap` : `${svgWarnIcon} Cap Exceeded`}</span>
             </div>
             <div class="cop-v">${inv.feeBps} bps (${(inv.feeBps / 100).toFixed(2)}%)</div>
-            <div style="font-size:11px;color:var(--text-muted);" class="mono">Net ${formatUnits(netAmt, dec)} &middot; Fee ${formatUnits(feeAmt, dec)} tUSD8</div>
+            <div style="font-size:12px;color:var(--text-muted);" class="mono">Net ${formatUnits(netAmt, dec)} &middot; Fee ${formatUnits(feeAmt, dec)} tUSD8</div>
           </div>
 
           <div class="cop-cell">
             <div class="cop-cell-head">
               <span class="cop-k">4. Escrow Timeout &amp; Arbiter</span>
-              <span class="cop-pass">✓ Non-Custodial</span>
+              <span class="cop-pass">${svgCheckIcon} Non-Custodial</span>
             </div>
             <div class="cop-v">
               ${inv.mode === 1 ? `Timeout: ${formatDurationHuman(inv.escrowDuration)} after funding` : "Instant Atomic (0 dust)"}
             </div>
-            <div style="font-size:11px;color:var(--text-muted);" class="mono">
+            <div style="font-size:12px;color:var(--text-muted);" class="mono">
               ${inv.arbiter !== ZERO_ADDR ? "Arbiter: " + shortAddr(inv.arbiter) : "Trustless Timeout Recovery"}
             </div>
           </div>
@@ -2894,10 +2930,10 @@
           <div class="cop-cell">
             <div class="cop-cell-head">
               <span class="cop-k">5. Payer Scope &amp; Expiry</span>
-              <span class="${payerAllowed && deadlineOk ? "cop-pass" : "cop-warn"}">${payerAllowed && deadlineOk ? "✓ Authorized & Active" : "⚠ Restriction Active"}</span>
+              <span class="${payerAllowed && deadlineOk ? "cop-pass" : "cop-warn"}">${payerAllowed && deadlineOk ? `${svgCheckIcon} Authorized & Active` : `${svgWarnIcon} Restriction Active`}</span>
             </div>
             <div class="cop-v">${inv.expectedPayer !== ZERO_ADDR ? "Pinned: " + shortAddr(inv.expectedPayer) : "Open Payment Link"}</div>
-            <div style="font-size:11px;color:var(--text-muted);" class="mono">
+            <div style="font-size:12px;color:var(--text-muted);" class="mono">
               ${inv.payDeadline > 0 ? "Expires " + new Date(inv.payDeadline * 1000).toISOString().slice(0, 16) + " UTC" : "No expiry"}
             </div>
           </div>
@@ -2905,10 +2941,10 @@
           <div class="cop-cell full">
             <div class="cop-cell-head">
               <span class="cop-k">6. Document memoHash Fingerprint (bytes32)</span>
-              <span class="cop-pass">✓ Immutable On-Chain Hash</span>
+              <span class="cop-pass">${svgCheckIcon} Immutable On-Chain Hash</span>
             </div>
             <div class="cop-v">${escapeHtml(inv.memoHash)}</div>
-            <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">Ref: ${escapeHtml(inv.referenceText)}</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Ref: ${escapeHtml(inv.referenceText)}</div>
           </div>
         </div>
 
@@ -3552,7 +3588,7 @@
         ? DEMO_ACCOUNTS.contract
         : (isHexAddress(state.livePayflowAddr) ? toChecksumAddress(state.livePayflowAddr) : "Not configured");
       const shareUrl = buildInvoiceShareUrl(inv.id);
-      const receiptNo = `APF-${AEVUM_NET.chainId}-${String(inv.id).padStart(4, "0")}`;
+      const receiptNo = `APF-${aevumNet.chainId}-${String(inv.id).padStart(4, "0")}`;
 
       const milestonesClean = inv.milestones.map((m, i) => ({
         index: i + 1,
@@ -3618,12 +3654,12 @@
         memoHash: inv.memoHash,
         txHash,
         explorerLinks: {
-          explorerBase: AEVUM_NET.explorerUrl,
-          tusd8Token: `${AEVUM_NET.explorerUrl}/address/${AEVUM_NET.tusd8Address}`,
-          payee: `${AEVUM_NET.explorerUrl}/address/${payeeCs}`,
-          payer: payerCs ? `${AEVUM_NET.explorerUrl}/address/${payerCs}` : null,
-          contract: isHexAddress(contractAddr) ? `${AEVUM_NET.explorerUrl}/address/${contractAddr}` : null,
-          tx: txHash ? `${AEVUM_NET.explorerUrl}/tx/${txHash}` : null,
+          explorerBase: aevumNet.explorerUrl,
+          tusd8Token: `${aevumNet.explorerUrl}/address/${aevumNet.tusd8Address}`,
+          payee: `${aevumNet.explorerUrl}/address/${payeeCs}`,
+          payer: payerCs ? `${aevumNet.explorerUrl}/address/${payerCs}` : null,
+          contract: isHexAddress(contractAddr) ? `${aevumNet.explorerUrl}/address/${contractAddr}` : null,
+          tx: txHash ? `${aevumNet.explorerUrl}/tx/${txHash}` : null,
         },
         shareUrl,
       };
@@ -3691,14 +3727,14 @@
           <div>
             <div class="receipt-k">Invoice Reference</div>
             <div style="font-size:15px;font-weight:700;margin-top:2px;">#${inv.id} &middot; ${escapeHtml(inv.referenceText)}</div>
-            <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">
-              Rail: ${escapeHtml(r.paymentRail)} &middot; Mode: ${MODE_NAMES[inv.mode]}
+            <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">
+              Rail: ${escapeHtml(r.paymentRail)} &middot; Mode: ${modeLabel(inv.mode)}
             </div>
           </div>
           <div style="text-align:right;">
             <div class="receipt-k">Gross Amount (6 dec)</div>
             <div class="mono num" style="font-size:22px;font-weight:800;color:var(--accent-text);">${formatExactUnits(inv.totalAmount, dec)} tUSD8</div>
-            <div class="mono" style="font-size:11px;color:var(--text-muted);">
+            <div class="mono" style="font-size:12px;color:var(--text-muted);">
               Net ${formatUnits(netOnTotal, dec)} &middot; Fee ${formatUnits(feeOnTotal, dec)} (${(inv.feeBps / 100).toFixed(2)}%)
             </div>
           </div>
@@ -3726,7 +3762,7 @@
           <div>
             <div class="receipt-k">tUSD8 Token Contract</div>
             <div class="receipt-v">
-              <a href="${r.explorerLinks.tusd8Token}" target="_blank" rel="noopener">${AEVUM_NET.tusd8Address} &nearr;</a>
+              <a href="${r.explorerLinks.tusd8Token}" target="_blank" rel="noopener">${aevumNet.tusd8Address} &nearr;</a>
             </div>
           </div>
           <div>
@@ -3767,16 +3803,16 @@
         <!-- Fee & Fund Conservation Mathematical Proof -->
         <div class="receipt-conservation">
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;">
-            <strong style="color:var(--accent-text);">Fee &amp; Fund Conservation Proof: ${conservationHolds ? "VERIFIED ✓ (Zero Rounding Dust)" : "PENDING"}</strong>
-            <span class="mono" style="font-size:11px;color:var(--accent-text);">${isFinalized ? "released + refunded == total" : "released + refunded + vault == total"}</span>
+            <strong style="color:var(--accent-text);">Fee &amp; Fund Conservation Proof: ${conservationHolds ? `VERIFIED ${svgCheckIcon} (Zero Rounding Dust)` : "PENDING"}</strong>
+            <span class="mono" style="font-size:12px;color:var(--accent-text);">${isFinalized ? "released + refunded == total" : "released + refunded + vault == total"}</span>
           </div>
-          <div class="mono wrap-any" style="font-size:11.5px;color:var(--text-secondary);">
+          <div class="mono wrap-any" style="font-size:12px;color:var(--text-secondary);">
             Released ${formatExactUnits(inv.releasedAmount, dec)} + Refunded ${formatExactUnits(inv.refundedAmount, dec)} + Vault ${formatExactUnits(rem, dec)} == Total ${formatExactUnits(inv.totalAmount, dec)} tUSD8
           </div>
         </div>
 
         <div class="receipt-proof">
-          <div style="flex:1;min-width:200px;font-size:11.5px;">
+          <div style="flex:1;min-width:200px;font-size:12px;">
             <div class="receipt-k">On-Chain Transaction Hash</div>
             <div style="margin:3px 0 8px;">${txBlock}</div>
             <div class="receipt-k">Document Memo Hash (Keccak-256 bytes32)</div>
@@ -3811,7 +3847,7 @@
       const r = buildReceiptPayload(state.activeReceiptInvoiceId);
       if (!r) return;
       const bodyHtml = document.getElementById("receiptSheet").innerHTML;
-      const doc = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><title>${r.receiptNo} — AevumPayFlow Receipt</title><style>body{font-family:Inter,-apple-system,Segoe UI,sans-serif;max-width:740px;margin:32px auto;padding:0 20px;color:#0f172a;line-height:1.5;}a{color:#0f766e;}.mono{font-family:ui-monospace,Consolas,monospace;word-break:break-all;}.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;}.receipt-head,.receipt-hero-amt,.receipt-proof{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;}.receipt-head{border-bottom:1px solid #cbd5e1;padding-bottom:14px;margin-bottom:16px;}.receipt-hero-amt,.receipt-proof,.receipt-conservation{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px;margin-bottom:16px;}.receipt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin-bottom:16px;font-size:12px;}.receipt-k{font-size:10.5px;font-weight:700;text-transform:uppercase;color:#64748b;}.receipt-v{font-family:ui-monospace,Consolas,monospace;word-break:break-all;}.receipt-table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px;}.receipt-table th,.receipt-table td{padding:8px;border-bottom:1px solid #e2e8f0;text-align:left;}.receipt-table .right{text-align:right;}</style></head><body>${bodyHtml}</body></html>`;
+      const doc = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><title>${r.receiptNo} — AevumPayFlow Receipt</title><style>body{font-family:Inter,-apple-system,Segoe UI,sans-serif;max-width:740px;margin:32px auto;padding:0 20px;color:#0f172a;line-height:1.5;}a{color:#0f766e;}.mono{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere;}.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;}.receipt-head,.receipt-hero-amt,.receipt-proof{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;}.receipt-head{border-bottom:1px solid #cbd5e1;padding-bottom:14px;margin-bottom:16px;}.receipt-hero-amt,.receipt-proof,.receipt-conservation{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px;margin-bottom:16px;}.receipt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin-bottom:16px;font-size:12px;}.receipt-k{font-size:12px;font-weight:700;text-transform:uppercase;color:#64748b;}.receipt-v{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere;}.receipt-table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:16px;}.receipt-table th,.receipt-table td{padding:8px;border-bottom:1px solid #e2e8f0;text-align:left;}.receipt-table .right{text-align:right;}</style></head><body>${bodyHtml}</body></html>`;
       const blob = new Blob([doc], { type: "text/html;charset=utf-8" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
@@ -3879,11 +3915,11 @@
 
       n1.className = "step-node " + (list.length > 0 ? "done" : "active");
       s1.textContent = list.length > 0 ? `${list.length} Active` : "Start";
-      b1.textContent = list.length > 0 ? "✓" : "1";
+      b1.innerHTML = list.length > 0 ? svgBadgeCheckIcon : "1";
 
       n2.className = "step-node " + (stage === 2 && hasOpen ? "active" : (hasSettled ? "done" : ""));
       s2.textContent = stage === 2 && hasOpen ? "Verify CoP" : (hasSettled ? "Signed" : "Pending");
-      b2.textContent = stage > 2 || !hasOpen ? "✓" : "2";
+      b2.innerHTML = stage > 2 || !hasOpen ? svgBadgeCheckIcon : "2";
       document.getElementById("stepTitle2").textContent = rail === "gasless"
         ? "Verify CoP & Sign EIP-3009"
         : (rail === "permit" ? "Verify CoP & Sign EIP-2612" : "Verify CoP & Pay ERC-20");
@@ -3895,7 +3931,7 @@
 
       n3.className = "step-node " + (stage === 3 ? "active" : (hasSettled ? "done" : ""));
       s3.textContent = hasSettled ? "Receipts Ready" : "Awaiting";
-      b3.textContent = hasSettled ? "✓" : "3";
+      b3.innerHTML = hasSettled ? svgBadgeCheckIcon : "3";
       document.getElementById("stepDesc3").textContent = rail === "gasless"
         ? "Relayer settles tUSD8 on Chain 44005 + cryptographic JSON/PDF conservation receipt."
         : "On-chain balance-delta pull settles net tUSD8 + snapshotted fee + JSON/PDF receipt.";
@@ -4036,7 +4072,7 @@
           <strong style="color:var(--teal-text);font-size:12px;">Live Confirmation of Payee (CoP) Fingerprint Preview</strong>
           <span class="badge b-completed">Fee ${feeBps} bps (${(feeBps / 100).toFixed(2)}%)</span>
         </div>
-        <div class="mono wrap-any" style="font-size:11.5px;color:var(--text-secondary);line-height:1.6;">
+        <div class="mono wrap-any" style="font-size:12px;color:var(--text-secondary);line-height:1.6;">
           Payee (EIP-55): <span style="color:var(--text);">${escapeHtml(payeeCs)}</span><br/>
           Gross: <span style="color:var(--accent-text);font-weight:700;">${formatExactUnits(total, 6)} tUSD8</span> &middot; Net ${formatUnits(net, 6)} + Fee ${formatUnits(fee, 6)}<br/>
           memoHash: <span style="color:var(--text-muted);">${memoHash}</span>
@@ -4067,7 +4103,7 @@
     function copySolidityCallSummary() {
       const ref = document.getElementById("fRef").value;
       const mode = document.getElementById("fMode").value;
-      const txt = `AevumPayFlow Invoice | ${ref} | Mode: ${mode} | Network: QDay Aevum Testnet (Chain 44005 / 0xabe5) | Token: tUSD8 (${AEVUM_NET.tusd8Address})`;
+      const txt = `AevumPayFlow Invoice | ${ref} | Mode: ${mode} | Network: QDay Aevum Testnet (Chain 44005 / 0xabe5) | Token: tUSD8 (${aevumNet.tusd8Address})`;
       navigator.clipboard?.writeText(txt).then(() => toast("Invoice summary copied!", "ok"));
     }
 
@@ -4118,7 +4154,7 @@
         badge.textContent = "Querying rpc-test.qday.info...";
       } else if (rf.status === "live") {
         badge.className = "badge b-completed";
-        badge.textContent = `Live HTTPS RPC · Chain ${rf.chainId} (${AEVUM_NET.chainIdHex})`;
+        badge.textContent = `Live HTTPS RPC · Chain ${rf.chainId} (${aevumNet.chainIdHex})`;
         headVal.textContent = `#${rf.headBlock.toLocaleString("en-US")}`;
         winVal.textContent = `${rf.totalBlocksScanned.toLocaleString("en-US")} blks (${rf.chunks.length} chunks)`;
         const gwei = rf.gasPriceWei ? (Number(rf.gasPriceWei) / 1e9).toFixed(2) : "1.00";
@@ -4236,7 +4272,7 @@
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
                   CoP Verified
                 </span>
-                <div class="cop-chip-row mono" style="font-size:11.5px;">
+                <div class="cop-chip-row mono" style="font-size:12px;">
                   <span>Payee: <strong>${shortAddr(payeeCs)}</strong> (EIP-55)</span>
                   <span>&middot;</span>
                   <span>Exact: <strong>${formatExactUnits(inv.totalAmount, dec)} tUSD8</strong></span>
@@ -4257,7 +4293,7 @@
           const holds = (inv.releasedAmount + inv.refundedAmount) === inv.totalAmount;
           conservationHtml = `
             <div class="conservation-strip mono">
-              <span><strong>Conservation Proof ${holds ? "✓" : "!"}:</strong> Released (${formatUnits(inv.releasedAmount, dec)}) + Refunded (${formatUnits(inv.refundedAmount, dec)}) == Total (${formatUnits(inv.totalAmount, dec)} tUSD8) &middot; 0 Dust</span>
+              <span><strong>Conservation Proof ${holds ? svgCheckIcon : "!"}:</strong> Released (${formatUnits(inv.releasedAmount, dec)}) + Refunded (${formatUnits(inv.refundedAmount, dec)}) == Total (${formatUnits(inv.totalAmount, dec)} tUSD8) &middot; 0 Dust</span>
               <span>memoHash ${shortHash(inv.memoHash, 8, 6)}</span>
             </div>
           `;
@@ -4281,11 +4317,11 @@
               <div class="tracker-nodes">
                 ${inv.milestones.map((m, idx) => `
                   <span class="t-node ${m.released ? "released" : (idx === firstUnreleased && inv.status === 1 ? "next" : "")}">
-                    ${m.released ? "✓ " : ""}M${idx + 1} &middot; ${escapeHtml(cleanMilestoneTitle(m.title))}
+                    ${m.released ? `${svgCheckIcon} ` : ""}M${idx + 1} &middot; ${escapeHtml(cleanMilestoneTitle(m.title))}
                   </span>
                 `).join("")}
               </div>
-              <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+              <div class="progress-bar"><div class="progress-fill" style="transform:scaleX(${(pct / 100).toFixed(4)})"></div></div>
               <div class="ms-list">
                 ${inv.milestones.map((m, idx) => `
                   <div class="ms-item ${m.released ? "released" : ""}">
@@ -4375,7 +4411,7 @@
                 <span class="inv-id">#${inv.id}</span>
                 <span class="inv-ref">${escapeHtml(inv.referenceText)}</span>
                 <span class="badge ${stClass}">${stName}</span>
-                <span class="badge b-mode">${MODE_NAMES[inv.mode]}</span>
+                <span class="badge b-mode">${modeLabel(inv.mode)}</span>
                 ${railBadge}
               </div>
               <div class="inv-amount">
@@ -4439,12 +4475,12 @@
           <td class="mono">
             ${l.simulated
               ? `<span style="color:var(--text-muted);" title="Offline simulator hash">${shortHash(l.txHash, 12, 6)} (sim)</span>`
-              : `<a href="${AEVUM_NET.explorerUrl}/tx/${l.txHash}" target="_blank" rel="noopener">${shortHash(l.txHash, 12, 6)} &nearr;</a>`}
+              : `<a href="${aevumNet.explorerUrl}/tx/${l.txHash}" target="_blank" rel="noopener">${shortHash(l.txHash, 12, 6)} &nearr;</a>`}
           </td>
           <td>
             ${l.invoiceId
               ? `<button class="btn btn-xs btn-ghost" onclick="openReceiptModal(${Number(l.invoiceId)})">Receipt</button>`
-              : `<a class="btn btn-xs btn-ghost" href="${AEVUM_NET.explorerUrl}/tx/${l.txHash}" target="_blank" rel="noopener">Explorer &nearr;</a>`}
+              : `<a class="btn btn-xs btn-ghost" href="${aevumNet.explorerUrl}/tx/${l.txHash}" target="_blank" rel="noopener">Explorer &nearr;</a>`}
           </td>
         </tr>
       `).join("");
