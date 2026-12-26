@@ -979,8 +979,8 @@
 
       <div class="topbar-controls">
         <div class="mode-switch" role="tablist" aria-label="Execution Mode">
-          <button id="btnModeDemo" class="active" onclick="setMode('demo')">Offline Demo</button>
-          <button id="btnModeLive" onclick="setMode('live')">Live Aevum</button>
+          <button id="btnModeDemo" type="button" role="tab" aria-selected="true" class="active" onclick="setMode('demo')">Offline Demo</button>
+          <button id="btnModeLive" type="button" role="tab" aria-selected="false" onclick="setMode('live')">Live Aevum</button>
         </div>
 
         <button id="btnThemeToggle" class="btn btn-ghost btn-icon" onclick="toggleTheme()" title="Switch Light / Dark Fintech Theme" aria-label="Toggle color theme">
@@ -999,6 +999,7 @@
       </div>
     </header>
 
+    <main>
     <!-- Hero Command Surface: 3-Rail Selector + 3-Step Live Settlement Stepper -->
     <section class="hero-panel" aria-label="Live Settlement Workflow">
       <div class="hero-top">
@@ -1384,6 +1385,7 @@
         </div>
       </div>
     </section>
+    </main>
 
     <footer class="footer-note">
       <div class="footer-author-row">
@@ -3939,8 +3941,12 @@
 
     function setMode(m) {
       state.mode = m;
-      document.getElementById("btnModeDemo").classList.toggle("active", m === "demo");
-      document.getElementById("btnModeLive").classList.toggle("active", m === "live");
+      const btnDemo = document.getElementById("btnModeDemo");
+      const btnLive = document.getElementById("btnModeLive");
+      btnDemo.classList.toggle("active", m === "demo");
+      btnDemo.setAttribute("aria-selected", String(m === "demo"));
+      btnLive.classList.toggle("active", m === "live");
+      btnLive.setAttribute("aria-selected", String(m === "live"));
       document.getElementById("demoContextBar").style.display = m === "demo" ? "flex" : "none";
       document.getElementById("liveContextBar").style.display = m === "live" ? "flex" : "none";
       if (m === "live") {
