@@ -19,8 +19,8 @@
       --border-strong: rgba(148, 163, 184, 0.26);
       --text: #f8fafc;
       --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
+      --text-muted: #a6b5ca;
+      --text-dim: #94a3b8;
       --accent: #10b981;
       --accent-strong: #059669;
       --accent-ink: #031710;
@@ -67,29 +67,29 @@
       --border-strong: rgba(15, 23, 42, 0.19);
       --text: #0f172a;
       --text-secondary: #334155;
-      --text-muted: #475569;
-      --text-dim: #64748b;
-      --accent: #059669;
-      --accent-strong: #047857;
+      --text-muted: #334155;
+      --text-dim: #475569;
+      --accent: #047857;
+      --accent-strong: #065f46;
       --accent-ink: #ffffff;
-      --accent-soft: rgba(5, 150, 105, 0.10);
-      --accent-border: rgba(5, 150, 105, 0.32);
-      --accent-text: #047857;
-      --teal: #0d9488;
-      --teal-soft: rgba(13, 148, 136, 0.10);
-      --teal-border: rgba(13, 148, 136, 0.30);
-      --teal-text: #0f766e;
-      --amber: #d97706;
-      --amber-soft: rgba(217, 119, 6, 0.10);
-      --amber-border: rgba(217, 119, 6, 0.30);
-      --amber-text: #b45309;
-      --rose: #e11d48;
-      --rose-soft: rgba(225, 29, 72, 0.09);
-      --rose-border: rgba(225, 29, 72, 0.28);
-      --rose-text: #be123c;
-      --violet-soft: rgba(124, 58, 237, 0.10);
-      --violet-border: rgba(124, 58, 237, 0.30);
-      --violet-text: #6d28d9;
+      --accent-soft: rgba(4, 120, 87, 0.10);
+      --accent-border: rgba(4, 120, 87, 0.34);
+      --accent-text: #065f46;
+      --teal: #0f766e;
+      --teal-soft: rgba(15, 118, 110, 0.10);
+      --teal-border: rgba(15, 118, 110, 0.32);
+      --teal-text: #115e59;
+      --amber: #b45309;
+      --amber-soft: rgba(180, 83, 9, 0.10);
+      --amber-border: rgba(180, 83, 9, 0.30);
+      --amber-text: #92400e;
+      --rose: #be123c;
+      --rose-soft: rgba(190, 18, 60, 0.09);
+      --rose-border: rgba(190, 18, 60, 0.28);
+      --rose-text: #9f1239;
+      --violet-soft: rgba(109, 40, 217, 0.10);
+      --violet-border: rgba(109, 40, 217, 0.30);
+      --violet-text: #5b21b6;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 8px 24px -10px rgba(15, 23, 42, 0.10), 0 1px 3px rgba(15, 23, 42, 0.05);
       --shadow-lg: 0 24px 56px -14px rgba(15, 23, 42, 0.22);
@@ -162,10 +162,10 @@
     }
     .brand-text { min-width: 0; }
     .brand-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
-    .brand h1 { font-size: 17px; font-weight: 750; letter-spacing: -0.025em; line-height: 1.2; }
+    .brand .brand-name { font-size: 17px; font-weight: 750; letter-spacing: -0.025em; line-height: 1.2; color: var(--text); }
     .brand-tag {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
-      padding: 2px 7px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      padding: 2px 8px; border-radius: 999px;
       background: var(--accent-soft); border: 1px solid var(--accent-border); color: var(--accent-text);
     }
     .brand .sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
@@ -257,13 +257,14 @@
     .hero-headline { min-width: 0; flex: 1 1 360px; }
     .hero-kicker {
       display: inline-flex; align-items: center; gap: 6px;
-      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
-      color: var(--accent-text); margin-bottom: 3px;
+      font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--accent-text); margin-bottom: 5px;
     }
-    .hero-headline h2 {
-      font-size: 18px; font-weight: 750; letter-spacing: -0.025em; line-height: 1.25;
+    .hero-headline h1.hero-title {
+      font-size: clamp(24px, 2.8vw, 32px); font-weight: 750; letter-spacing: -0.028em; line-height: 1.2;
+      color: var(--text);
     }
-    .hero-headline p { font-size: 12.5px; color: var(--text-muted); margin-top: 2px; }
+    .hero-headline p { font-size: 13.5px; color: var(--text-muted); margin-top: 6px; }
 
     /* 3-Rail Interactive Switcher: EIP-3009 Gasless | EIP-2612 Permit | Standard ERC-20 */
     .rail-compare {
@@ -304,11 +305,11 @@
       font-size: 12px; font-weight: 700;
       display: flex; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: wrap;
     }
-    .rail-sub { font-size: 10.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.3; }
+    .rail-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; line-height: 1.35; }
     .gas-chip {
       font-family: var(--mono);
-      font-size: 10px; font-weight: 700;
-      padding: 1px 6px; border-radius: 999px;
+      font-size: 11px; font-weight: 700;
+      padding: 2px 7px; border-radius: 999px;
       background: var(--accent-soft); color: var(--accent-text); border: 1px solid var(--accent-border);
       white-space: nowrap;
     }
@@ -361,14 +362,14 @@
     .step-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
     .step-title { font-size: 13px; font-weight: 700; color: var(--text); }
     .step-state {
-      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
-      padding: 2px 6px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+      padding: 2px 7px; border-radius: 999px;
       background: var(--surface-subtle); color: var(--text-dim);
       white-space: nowrap;
     }
     .step-node.active .step-state { background: var(--accent-soft); color: var(--accent-text); }
     .step-node.done .step-state { background: var(--teal-soft); color: var(--teal-text); }
-    .step-desc { font-size: 11.5px; color: var(--text-muted); margin-top: 3px; line-height: 1.4; }
+    .step-desc { font-size: 12px; color: var(--text-muted); margin-top: 3px; line-height: 1.4; }
 
     /* Context Bar */
     .context-bar {
@@ -412,7 +413,7 @@
       min-width: 0;
     }
     .kpi .label {
-      font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted);
+      font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted);
     }
     .kpi .val {
       font-size: 19px; font-weight: 750; font-family: var(--mono); margin-top: 4px; color: var(--text);
@@ -420,7 +421,7 @@
     }
     .kpi .val.green { color: var(--accent-text); }
     .kpi .val.cyan { color: var(--teal-text); }
-    .kpi .hint { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
+    .kpi .hint { font-size: 12px; color: var(--text-dim); margin-top: 3px; }
 
     /* Navigation Tabs */
     .tabs {
@@ -542,7 +543,7 @@
       font-size: 12px; margin-bottom: 12px;
     }
     .inv-meta > div { min-width: 0; }
-    .inv-meta span.k { color: var(--text-dim); display: block; font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px; }
+    .inv-meta span.k { color: var(--text-dim); display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 2px; }
     .inv-meta span.v { font-family: var(--mono); color: var(--text); overflow-wrap: anywhere; font-size: 12px; }
 
     /* Inline Confirmation of Payee (CoP) Strip on OPEN cards */
@@ -647,7 +648,7 @@
       padding: 8px 10px;
       min-width: 0;
     }
-    .rpc-metric .k { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); }
+    .rpc-metric .k { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-dim); }
     .rpc-metric .v { font-family: var(--mono); font-size: 12.5px; font-weight: 700; color: var(--text); margin-top: 2px; overflow-wrap: anywhere; }
     .chunk-trace {
       display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
@@ -665,7 +666,7 @@
     .table-wrap { width: 100%; overflow-x: auto; }
     .log-table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 680px; }
     .log-table th, .log-table td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
-    .log-table th { font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--text-dim); letter-spacing: 0.05em; }
+    .log-table th { font-size: 12px; font-weight: 700; text-transform: uppercase; color: var(--text-dim); letter-spacing: 0.04em; }
     .log-table td.mono { font-family: var(--mono); font-size: 11.5px; }
 
     /* Modals (CoP Guard Modal & Printable Receipt Modal) */
@@ -817,9 +818,20 @@
     .toast.info { border-left: 4px solid var(--teal); }
 
     .footer-note {
-      margin-top: 28px; text-align: center; font-size: 12px; color: var(--text-dim);
-      padding: 0 8px;
+      margin-top: 28px; text-align: center; font-size: 12.5px; color: var(--text-dim);
+      padding: 14px 12px 0; border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
     }
+    .footer-author-row {
+      display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: 8px; color: var(--text-secondary); font-size: 13px;
+    }
+    .footer-link {
+      display: inline-flex; align-items: center;
+      color: var(--teal-text); font-weight: 600; text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .footer-link:hover { color: var(--accent-text); }
 
     /* Responsive Breakpoints (Strict 0px Overflow at 390px Mobile & 1440px Desktop) */
     @media (max-width: 1080px) {
@@ -831,8 +843,8 @@
     @media (max-width: 768px) {
       .container { padding: 12px 12px 48px; }
       .topbar { position: static; padding: 12px; gap: 10px; }
-      .topbar-controls { width: 100%; justify-content: flex-start; }
-      .rail-compare { grid-template-columns: 1fr; }
+      .topbar-controls { width: 100%; justify-content: flex-start; gap: 8px; }
+      .rail-compare { grid-template-columns: 1fr; gap: 6px; }
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .kpi .val { font-size: 16px; }
       .inv-meta { grid-template-columns: 1fr 1fr; }
@@ -841,13 +853,46 @@
       .form-row { grid-template-columns: 1fr; }
       .receipt-grid, .cop-grid, .cop-rail-tabs { grid-template-columns: 1fr; }
       .receipt-sheet, .modal-body { padding: 15px; }
+      /* Mobile WCAG / Apple HIG >= 44px Touch Targets */
+      .btn,
+      .btn-sm,
+      .btn-xs,
+      .btn-icon,
+      .mode-switch button,
+      .pill-btn,
+      .persona-btn,
+      .tab,
+      .rail-pill,
+      .cop-rail-tab,
+      .step-node,
+      .field input,
+      .field select,
+      .field textarea,
+      .live-config-grid input,
+      .footer-note a,
+      .inv-card a,
+      .inv-card button,
+      .rpc-panel button,
+      .table-wrap a,
+      .table-wrap button {
+        min-height: 44px;
+      }
+      .btn, .btn-sm, .btn-xs, .btn-icon, .persona-btn, .tab, .pill-btn {
+        padding: 10px 14px;
+        font-size: 13px;
+      }
+      .mode-switch button {
+        padding: 10px 14px;
+        font-size: 12.5px;
+      }
+      .footer-note a {
+        padding: 0 6px;
+      }
     }
     @media (max-width: 440px) {
       .inv-meta { grid-template-columns: 1fr; }
       .rpc-metrics { grid-template-columns: 1fr; }
-      .milestone-row { grid-template-columns: minmax(0, 1fr) 92px 34px; }
-      .mode-switch button { padding: 5px 9px; font-size: 11.5px; }
-      .btn { font-size: 12px; padding: 7px 11px; }
+      .milestone-row { grid-template-columns: minmax(0, 1fr) 92px 44px; }
     }
 
     /* Clean Print / PDF Mode — Prints ONLY the Institutional Settlement Receipt */
@@ -882,7 +927,7 @@
         </div>
         <div class="brand-text">
           <div class="brand-row">
-            <h1>AevumPayFlow</h1>
+            <span class="brand-name">AevumPayFlow</span>
             <span class="brand-tag">Shanghai EVM</span>
             <span class="brand-tag" style="background:var(--teal-soft);border-color:var(--teal-border);color:var(--teal-text);">CoP Guard</span>
           </div>
@@ -920,7 +965,7 @@
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             Aevum Native Checkout Rails &middot; CoP + EIP-3009 v2 + EIP-2612 Permit
           </div>
-          <h2>Settle tUSD8 Invoices &amp; Milestone Escrows with Confirmation of Payee</h2>
+          <h1 class="hero-title">Settle tUSD8 Invoices &amp; Milestone Escrows with Confirmation of Payee</h1>
           <p>Pre-payment EIP-55 recipient verification, anti-hijack bound EIP-3009 nonces, &le;1,000-block RPC event indexing, and cryptographic receipts.</p>
         </div>
 
@@ -1297,7 +1342,16 @@
     </section>
 
     <footer class="footer-note">
-      AevumPayFlow &middot; Built for Aevum Builder Challenge #1 (QDay Network, Chain 44005 / 0xabe5) &middot; Shanghai EVM &middot; CoP Guard &middot; MIT License &middot; Zero external CDN runtime dependencies
+      <div class="footer-author-row">
+        <span>Built by <a class="footer-link" href="https://rozetkaaaa.github.io/studio-previews/portfolio/?lang=en" target="_blank" rel="noopener noreferrer">Aslan Gomma</a></span>
+        <span aria-hidden="true">&middot;</span>
+        <a class="footer-link" href="https://rozetkaaaa.github.io/studio-previews/portfolio/?lang=en" target="_blank" rel="noopener noreferrer">Portfolio</a>
+        <span aria-hidden="true">&middot;</span>
+        <a class="footer-link" href="https://github.com/rozetkaaaa/aevum-payflow" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+      </div>
+      <div>
+        AevumPayFlow &middot; QDay Aevum Testnet (Chain 44005 / 0xabe5) &middot; Shanghai EVM &middot; CoP Guard &middot; MIT License &middot; Zero external CDN runtime dependencies
+      </div>
     </footer>
   </div>
 

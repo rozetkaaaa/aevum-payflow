@@ -1,7 +1,7 @@
 # AevumPayFlow — Non-Custodial `tUSD8` Checkout & Milestone Escrow Protocol
 
-> **Built for Aevum Builder Challenge #1 (QDay Network)** · Track: **Invoice Payments**  
-> **Live Checkout dApp**: [https://rozetkaaaa.github.io/aevum-payflow/](https://rozetkaaaa.github.io/aevum-payflow/)  
+> **Built by [Aslan Gomma](https://rozetkaaaa.github.io/studio-previews/portfolio/?lang=en)** · Aevum Builder Challenge #1 (QDay Network) · Track: **Invoice Payments**  
+> **Live Checkout dApp**: [https://rozetkaaaa.github.io/aevum-payflow/](https://rozetkaaaa.github.io/aevum-payflow/) · **Portfolio**: [Engineering Portfolio](https://rozetkaaaa.github.io/studio-previews/portfolio/?lang=en)  
 > **1080p Demo Video (`mandatoryVideoLink`)**: [Watch Direct MP4 (GitHub Pages)](https://rozetkaaaa.github.io/aevum-payflow/demo/aevum_demo_video.mp4) · [Raw MP4](https://raw.githubusercontent.com/rozetkaaaa/aevum-payflow/main/demo/aevum_demo_video.mp4) · [Repo File (`demo/aevum_demo_video.mp4`)](https://github.com/rozetkaaaa/aevum-payflow/blob/main/demo/aevum_demo_video.mp4)  
 > **Security Audit & 120-Run Fuzz Proof**: [`SECURITY.md`](SECURITY.md) · [`GAS_AND_INVARIANT_REPORT.json`](GAS_AND_INVARIANT_REPORT.json) · License: **MIT**
 
